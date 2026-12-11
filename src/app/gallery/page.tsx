@@ -232,6 +232,16 @@ export default function Gallery() {
       spec: "Preservation",
     },
                                           {
+      title: "Mevik",
+      description: "Win 50 games with more than 2300 arena rating during the Midnight",
+      image: "/images/mevik_midnight_s2_glad.jpg",
+      type: "gladiator",
+      expansion:"Midnight",
+      season:2, 
+      class: "Monk",
+      spec: "Mistweaver",
+    },
+                                          {
       title: "Etazis",
       description: "Win 50 games with more than 2300 arena rating during the Midnight",
       image: "/images/etazis_glad_s2_midnight.png",
