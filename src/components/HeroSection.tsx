@@ -16,7 +16,7 @@ export default function HeroSection({ title, subtitle, backgroundImage }: HeroSe
       
       {/* Hero content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-5xl md:text-6xl font-bold text-white mb-4 combat-text">
+        <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
           {title}
         </h1>
         <p className="text-xl text-gray-200 max-w-3xl mx-auto">

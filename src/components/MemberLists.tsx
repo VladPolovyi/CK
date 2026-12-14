@@ -172,7 +172,7 @@ export default function MemberLists({ data }: MemberListsProps) {
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
-            <span className="text-blood-light">Achievements by Player</span>
+            Achievements by Player
           </h2>
           <p className="mt-4 text-lg text-gray-300">
             Complete overview of all PvP achievements earned by our guild members.
@@ -215,7 +215,7 @@ export default function MemberLists({ data }: MemberListsProps) {
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-base font-medium px-4 py-2 rounded border hover:text-white hover:bg-white/10 transition-colors"
+                          className="btn btn-sm"
                           style={{ borderColor, color: borderColor }}
                         >
                           Check PvP

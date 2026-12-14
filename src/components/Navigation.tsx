@@ -3,13 +3,50 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 
+interface NavItem {
+  href: string
+  label: string
+  newTab?: boolean
+}
+
+const LEFT_LINKS: NavItem[] = [
+  { href: '/achievements', label: 'Achievements' },
+  { href: '/activity', label: 'Activity' },
+  { href: '/leaderboards', label: 'Leaderboards' },
+]
+
+const RIGHT_LINKS: NavItem[] = [
+  { href: '/gallery', label: 'Gallery' },
+  { href: 'https://app.ckpvp.com', label: 'Fantasy Arena' },
+  { href: 'https://discord.gg/9hgAHRfD9x', label: 'Discord', newTab: true },
+]
+
 export default function Navigation() {
+  const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
+  }
+
+  const renderDesktopLink = ({ href, label, newTab }: NavItem) => {
+    const isActive = pathname === href
+    return (
+      <Link
+        key={href}
+        href={href}
+        target={newTab ? '_blank' : undefined}
+        aria-current={isActive ? 'page' : undefined}
+        className={`py-2 border-b-2 text-sm font-medium transition-colors ${
+          isActive ? 'border-blood-light text-white' : 'border-transparent text-gray-300 hover:text-white'
+        }`}
+      >
+        {label}
+      </Link>
+    )
   }
 
   return (
@@ -28,10 +65,8 @@ export default function Navigation() {
           </div>
 
           {/* Desktop Left Navigation - equal width so logo stays centered */}
-          <div className="hidden md:flex md:flex-1 md:items-center md:justify-end md:space-x-6">
-            <Link href="/achievements" className="text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors">Achievements</Link>
-            <Link href="/activity" className="text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors">Activity</Link>
-            <Link href="/leaderboards" className="text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors">Leaderboards</Link>
+          <div className="hidden md:flex md:flex-1 md:items-center md:justify-end md:gap-6 lg:gap-12 md:pr-3">
+            {LEFT_LINKS.map(renderDesktopLink)}
           </div>
           
           {/* Centered Logo */}
@@ -56,12 +91,8 @@ export default function Navigation() {
           </div>
           
           {/* Desktop Right Navigation - equal width so logo stays centered */}
-          <div className="hidden md:flex md:flex-1 md:items-center md:justify-end md:space-x-6">
-      
-            <Link href="/gallery" className="text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors">Gallery</Link>
-                 <Link href="https://app.ckpvp.com" className=" text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors">
-            Fantasy Arena</Link>
-           <Link href="https://discord.gg/9hgAHRfD9x" target="_blank" className="text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors">Discord</Link>
+          <div className="hidden md:flex md:flex-1 md:items-center md:justify-end md:gap-6 lg:gap-12 md:pr-3">
+            {RIGHT_LINKS.map(renderDesktopLink)}
           </div>
 
           {/* Mobile placeholder for right side */}
@@ -72,48 +103,22 @@ export default function Navigation() {
         {isMenuOpen && (
           <div className="md:hidden absolute top-20 left-0 right-0 bg-black/95 backdrop-blur-sm border-t border-blood-glow/20">
             <div className="px-4 py-4 space-y-2">
-              <Link 
-                href="/achievements" 
-                className="block text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Achievements
-              </Link>
-              <Link 
-                href="/activity" 
-                className="block text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Activity
-              </Link>
-              <Link 
-                href="/leaderboards" 
-                className="block text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Leaderboards
-              </Link>
-              <Link 
-                href="https://app.ckpvp.com" 
-                className="block text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Fantasy Arena
-              </Link>
-              <Link 
-                href="/gallery" 
-                className="block text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Gallery
-              </Link>
-              <Link 
-                href="https://discord.gg/9hgAHRfD9x" 
-                className="block text-gray-300 hover:text-blood-glow px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Discord
-              </Link>
+              {[...LEFT_LINKS, ...RIGHT_LINKS].map(({ href, label }) => {
+                const isActive = pathname === href
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`block px-3 py-2 border-l-2 text-sm font-medium transition-colors ${
+                      isActive ? 'border-blood-light text-white' : 'border-transparent text-gray-300 hover:text-white'
+                    }`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {label}
+                  </Link>
+                )
+              })}
             </div>
           </div>
         )}

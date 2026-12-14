@@ -64,7 +64,7 @@ export default async function GuildActivity() {
             <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
               <div className="text-center mb-10">
                 <h3 className="text-3xl font-extrabold text-white sm:text-4xl">
-                  <span className="text-blood-light">Arena Activity </span><span className="text-yellow-400">(Weekly)</span>
+                  Arena Activity <span className="text-gray-400">(Weekly)</span>
                 </h3>
                 <p className="mt-4 text-lg text-gray-300">
                   Members with activity this week. Ranked by rating.
@@ -82,7 +82,7 @@ export default async function GuildActivity() {
           </div>
 
           {/* PvP Activity Dashboard section - previous background, last on page */}
-          <div className="bg-black/60">
+          <div>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
               {/* Header */}
               <div className="mb-8">

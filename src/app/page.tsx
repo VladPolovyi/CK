@@ -12,7 +12,7 @@ import pvpData from '@/data/generated/pvp-activity.json'
 
 export default function Home() {
   return (
-    <div className="blood-gradient">
+    <div className="bg-[#101010]">
       <Navigation />
       {/* Hero Section */}
       <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -49,16 +49,16 @@ export default function Home() {
           <div className="flex flex-wrap justify-center items-center gap-4">
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 rounded-xl px-10 py-5 bg-black/60 border border-yellow-500/60 text-yellow-300 font-semibold text-lg tracking-widest uppercase hover:bg-yellow-500/10 transition-colors"
+              className="btn btn-lg"
             >
               <Trophy className="h-5 w-5" />
               Season Gladiators
             </Link>
             <a
               href="#join-us"
-              className="inline-block rounded-xl px-16 py-5 bg-black/60 border border-red-500/50 text-white font-semibold text-lg tracking-widest uppercase cursor-pointer hover:bg-red-500/10 transition-colors"
+              className="btn btn-lg btn-primary"
             >
-              JOIN US
+              Join Us
             </a>
           </div>
         </div>
@@ -68,11 +68,11 @@ export default function Home() {
       </div>
 
       {/* Achievement Stats Section */}
-      <div className="py-12 bg-black/60">
+      <div className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
-              <span className="text-blood-light">Achievements</span>
+              Achievements
             </h2>
             <p className="mt-4 text-lg text-gray-300">
               Guild members who have earned prestigious PvP achievements and titles.
@@ -86,9 +86,9 @@ export default function Home() {
           <div className="text-center mt-8">
             <Link 
               href="/achievements" 
-              className="inline-block bg-blood-light hover:bg-red-600 text-white font-semibold px-8 py-3 rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
+              className="btn"
             >
-              <Trophy className="inline mr-2 h-5 w-5" />
+              <Trophy className="h-5 w-5" />
               View All Achievements
             </Link>
           </div>
@@ -96,11 +96,11 @@ export default function Home() {
       </div>
 
       {/* PvP Activity Section */}
-      <div className="py-12 bg-dark-gray/80">
+      <div className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
-              <span className="text-blood-light">PvP Activity</span>
+              PvP Activity
             </h2>
             <p className="mt-4 text-lg text-gray-300">
               Current season PvP statistics and guild member activity.
@@ -114,9 +114,9 @@ export default function Home() {
           <div className="text-center mt-8">
             <Link 
               href="/activity" 
-              className="inline-block bg-blood-light hover:bg-red-600 text-white font-semibold px-8 py-3 rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
+              className="btn"
             >
-              <Sword className="inline mr-2 h-5 w-5" />
+              <Sword className="h-5 w-5" />
               View PvP Activity
             </Link>
           </div>

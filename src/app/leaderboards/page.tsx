@@ -56,7 +56,7 @@ export default async function LeaderboardsPage() {
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
-                <span className="text-blood-light">Bracket Leaderboards</span>
+                Bracket Leaderboards
               </h2>
               <p className="mt-4 text-lg text-gray-300">
                 Ranked by rating. Data from current season.

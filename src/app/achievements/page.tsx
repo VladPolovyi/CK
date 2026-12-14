@@ -7,7 +7,7 @@ import achievementData from '@/data/generated/achievements-data.json'
 
 export default function Achievements() {
   return (
-    <div className="blood-gradient">
+    <div className="bg-[#101010]">
       <Navigation />
       <div className="pt-20">
         {/* Hero Section */}
@@ -18,11 +18,11 @@ export default function Achievements() {
         />
 
         {/* Achievement Stats */}
-        <div className="py-12 bg-black/60">
+        <div className="py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
-                <span className="text-blood-light">All Our Achievements</span>
+                All Our Achievements
               </h2>
               <p className="mt-4 text-lg text-gray-300">
                 Complete overview of all PvP achievements earned by our guild members.

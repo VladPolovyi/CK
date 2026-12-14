@@ -107,17 +107,13 @@ export default function LeaderboardTabs({ brackets, shuffleR1Cutoffs = null }: L
 
   return (
     <div className="w-full">
-      {/* Tabs - centered, pill style */}
-      <div className="flex flex-wrap justify-center gap-3 mb-8">
+      {/* Tabs - centered, same surface as rows */}
+      <div className="flex flex-wrap justify-center gap-2 mb-8">
         {sortedBrackets.map((bracket) => (
           <button
             key={bracket.bracketType}
             onClick={() => setActiveTab(bracket.bracketType)}
-            className={`min-w-[7rem] px-5 py-3 rounded-lg font-semibold text-base transition-all border ${
-              activeTab === bracket.bracketType
-                ? 'bg-blood-glow/20 text-white border-blood-glow/40 shadow-md shadow-blood-glow/10'
-                : 'text-gray-400 border-[#2e2e31] bg-white/5 hover:text-gray-200 hover:bg-white/10 hover:border-gray-500/60'
-            }`}
+            className={`btn btn-tab ${activeTab === bracket.bracketType ? 'btn-tab-active' : ''}`}
           >
             {bracketNames[bracket.bracketType]} ({bracket.members.length})
           </button>
