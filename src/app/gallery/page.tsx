@@ -281,6 +281,16 @@ export default function Gallery() {
       class: "Hunter",
       spec: "Marksmanship",
     },
+          {
+      title: "Djay",
+      description: "Win 50 games with more than 2300 arena rating during the Midnight",
+      image: "/images/dj_midnight_s2_glad.jpg",
+      type: "gladiator",
+      expansion:"Midnight",
+      season:2, 
+      class: "Paladin",
+      spec: "Retribution",
+    },
       {
       title: "Shchoor",
       description: "Win 50 games with more than 2300 arena rating during the Midnight",
